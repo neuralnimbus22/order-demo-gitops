@@ -1,0 +1,35 @@
+apiVersion: testworkflows.testkube.io/v1
+kind: TestWorkflow
+metadata:
+  name: order-demo-ui-bdd
+  namespace: testkube
+spec:
+  config:
+    Environment:
+      type: string
+      default: "test"
+    BaseUrl:
+      type: string
+      default: "http://order-demo-ui.order-demo.svc.cluster.local:3000"
+    TestCycleName:
+      type: string
+      default: "Order Demo UI BDD Automated Run"
+  content:
+    git:
+      uri: https://github.com/neuralnimbus22/order-demo-ui.git
+      revision: main
+  container:
+    image: ghcr.io/neuralnimbus22/maven-jdk21-chrome:1.0
+    imagePullPolicy: IfNotPresent
+    workingDir: /data/repo
+    resources:
+      requests:
+        memory: 2Gi
+        cpu: 500m
+  steps:
+    - name: Run BDD suite
+      run:
+        shell: mvn -f bdd/pom.xml clean verify -Dui.base.url={{ config.BaseUrl }} -Denv={{ config.Environment }}
+      artifacts:
+        paths:
+          - bdd/target/surefire-reports/*.xml
