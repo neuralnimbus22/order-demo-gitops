@@ -7,7 +7,7 @@
 apiVersion: testworkflows.testkube.io/v1
 kind: TestWorkflow
 metadata:
-  name: checkout-journey
+  name: checkout-pr
   namespace: testkube
   labels:
     app: order-demo
